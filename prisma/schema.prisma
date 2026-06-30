@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator erd {
+  provider = "prisma-erd-generator"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Usuario {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  dni         String
+  correo      String
+  puesto      String
+  fechaInicio DateTime
+  fechaFin    DateTime
+  asistencias Asistencia[]
+}
+
+model Asistencia {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  fecha     DateTime
+  entrada   DateTime?
+  salida    DateTime?
+  estado      String   @default("Asistió")
+  observacion String?
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+}
